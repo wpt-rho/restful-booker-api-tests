@@ -1,0 +1,13 @@
+name: API tests
+on: [push, workflow_dispatch]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: lts/*
+      - run: npm ci
+      - run: npx newman run restful-booker.postman_collection.json -e restful-booker.postman_environment.json --folder CRUD
+      - run: npx playwright test
